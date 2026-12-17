@@ -422,6 +422,122 @@
       { t: .5, p: [50, 18] },
     ] };
 
+  // ---------------- Week 6 ----------------
+  const GATES = { cones: [[6.5, 6.5], [8.5, 6.5], [1, 0], [6, 0], [9, 0], [14, 0]], texts: [[3.5, 1.4, "EXIT GATE"], [11.5, 1.4, "EXIT GATE"], [7.5, 5.2, "DEFENDER GATE"]] };
+
+  D["croq1"] = { title: "Rhythmic feint & croqueta trigger", w: 15, h: 15, zones: [["v", 5], ["v", 10]],
+    players: { a1: A(2.5, 12.5, "", 1), a2: A(7.5, 12.5, "", 1), a3: A(12.5, 12.5, "", 1), c: N(14.3, 6, "C") },
+    steps: [
+      { t: .25, m: { a1: [2.9, 12.5], a2: [7.1, 12.5], a3: [12.9, 12.5] }, cap: "Rhythmic foot taps and small feints in your lane…" },
+      { t: .25, m: { a1: [2.1, 12.5], a2: [7.9, 12.5], a3: [12.1, 12.5] } },
+      { t: .25, m: { a1: [2.9, 12.3], a2: [7.1, 12.3], a3: [12.9, 12.3] } },
+      { t: .25, m: { a1: [2.5, 12.2], a2: [7.5, 12.2], a3: [12.5, 12.2] } },
+      { t: 1, m: { a1: [2.5, 8.5], a2: [7.5, 8.5], a3: [12.5, 8.5] }, cap: "…move forward, keeping the rhythm (slow–slow…)" },
+      { t: .5, cap: "Coach: “NOW!” (auditory or visual cue)" },
+      { t: .3, m: { a1: [4.1, 8.3], a2: [5.9, 8.3], a3: [14.0, 8.3] }, cap: "…FAST: la croqueta shift. No extra touch after it." },
+      { t: .55, m: { a1: [4.1, 2.5], a2: [5.9, 2.5], a3: [14.0, 2.5] }, cap: "Explode for two strides." },
+    ] };
+
+  D["croq2"] = { title: "Passive shadow gate attack", w: 15, h: 15, ...GATES,
+    players: { d: B(7.5, 6.5, "D"), a: A(7.5, 13.8) }, ball: "a",
+    steps: [
+      { t: 1.2, m: { a: [7.5, 9.6] }, cap: "Approach the passive defender at ¾ speed." },
+      { t: .4, m: { a: [6.8, 9.1], d: [7.1, 6.6] }, cap: "Shoulder / body feint to one side: the defender's weight shifts." },
+      { t: .3, m: { a: [9.7, 8.9] }, cap: "La croqueta across his momentum." },
+      { t: .9, m: { a: [11.5, 0.6], d: [8.2, 6.8] }, cap: "Burst through the exit gate. Repeat to the other side, both feet." },
+    ] };
+
+  D["croq3"] = { title: "Live 1v1 pressure & exit / finish", w: 15, h: 21, rects: [[0, 16.4, 15, .01]],
+    cones: [[6.5, 12.5], [8.5, 12.5], [1, 6], [6, 6], [9, 6], [14, 6]], goals: [[7.5, 0, "T"]],
+    texts: [[3.5, 7.4, "EXIT GATE"], [11.5, 7.4, "EXIT GATE"], [4, 17.6, "4-YD LINE"]],
+    players: { gk: G(7.5, 1), t: N(2.5, 2.8, "T"), d: B(7.5, 12.5, "D"), a: A(7.5, 19.6) }, ball: "a",
+    steps: [
+      { t: .9, m: { a: [7.5, 16.6] }, cap: "Attacker drives at the defender." },
+      { t: .5, m: { a: [7.5, 15.6], d: [7.4, 14.4] }, cap: "He crosses the 4-yd line: the defender goes live (75–80%)." },
+      { t: .3, m: { a: [6.7, 15.2], d: [7.0, 14.3] }, cap: "Body feint…" },
+      { t: .3, m: { a: [9.8, 14.4] }, cap: "…la croqueta past the front foot = 1 point." },
+      { t: .9, m: { a: [11.2, 5.6], d: [9.6, 9.5] }, cap: "Exit through the gate." },
+      { t: .5, p: [7.0, 0], cap: "Shot (or pass to T) within 2 seconds of the exit = 2 points." },
+    ] };
+
+  D["croq4"] = { title: "Competitive rotation", w: 15, h: 15, ...GATES,
+    players: { d: B(7.5, 6.5, "D"), a1: A(5.5, 14.2, "A1", 1), a2: A(7.5, 14.2, "A2", 1), a3: A(9.5, 14.2, "A3", 1) },
+    steps: [
+      { t: .8, m: { a2: [7.5, 9.2] }, cap: "60 seconds, continuous. A2 attacks the defender." },
+      { t: .9, m: { a2: [11.5, 0.6], d: [8.3, 6.8] }, cap: "Beaten once (count the foot used)." },
+      { t: 1.1, m: { a2: [14.5, 13.8], a1: [7.5, 9.2], d: [7.5, 6.5] }, cap: "A2 jogs back to the queue; A1 goes as soon as the gate is clear." },
+      { t: .9, m: { a1: [3.5, 0.6], d: [6.7, 6.8] }, cap: "Beaten twice…" },
+      { t: 1.1, m: { d: [5.5, 14.2], a3: [7.5, 6.5], a1: [1.2, 13.8] }, lab: { d: "", a3: "D" }, cap: "…the defender swaps into the queue. 30-s debrief: sell the first movement." },
+    ] };
+
+  const BP = () => ({ gk: G(2, 25), cbr: A(12, 36, "CB"), cbl: A(12, 14, "CB"), rb: A(22, 46, "RB"), lb: A(22, 4, "LB"), six: A(24, 25, "6"), eight: A(36, 36, "8"), ten: A(36, 14, "10") });
+  D["w6pat1"] = { title: "Pattern 1", w: 50, h: 50, boxes: ["L"], goals: [[0, 25, "L"]], players: BP(), ball: "gk",
+    steps: [
+      { t: 1, m: { cbr: [11, 39] }, p: "cbr", cap: "CB splits to the edge of the box; GK plays to him." },
+      { t: 1, m: { rb: [25, 47] }, p: "rb", cap: "CB plays to the high, wide full-back." },
+      { t: 1, m: { eight: [33, 38], six: [30, 32] }, p: "eight", cap: "#8 receives on the half-turn (body open to the field)." },
+      { t: 1.3, m: { ten: [44, 20] }, p: "ten", cap: "#8 plays forward or switches." },
+    ] };
+  D["w6pat2"] = { title: "Pattern 2", w: 50, h: 50, boxes: ["L"], goals: [[0, 25, "L"]], players: BP(), ball: "gk",
+    steps: [
+      { t: 1.1, m: { six: [12, 25], cbr: [12, 39], cbl: [12, 11] }, cap: "#6 drops between the centre-backs, who split wider." },
+      { t: .8, p: "six", cap: "GK plays into the #6." },
+      { t: 1.6, m: { lb: [22, 5] }, p: "lb", loft: true, cap: "#6 switches to the far full-back." },
+      { t: 1, m: { ten: [34, 15] }, p: "ten", cap: "Full-back finds the #10 between the lines." },
+    ] };
+  D["w6pat3"] = { title: "Pattern 3", w: 50, h: 50, boxes: ["L"], goals: [[0, 25, "L"]], players: BP(), ball: "gk",
+    steps: [
+      { t: 1.3, m: { rb: [22, 45] }, p: "rb", cap: "GK plays directly to the full-back." },
+      { t: 1.6, m: { ten: [40, 18] }, p: "ten", loft: true, cap: "Full-back plays long into the #10's run." },
+      { t: 1, m: { ten: [47, 11] }, cap: "#10 attacks the space behind." },
+    ] };
+
+  D["w6_6v4"] = { title: "6v4 build-out", w: 55, h: 45, boxes: ["L"], zones: [["v", 40]], goals: [[0, 22.5, "L"], [55, 35, "R", 1], [55, 10, "R", 1]],
+    texts: [[47.5, 2.6, "TARGET ZONE"]],
+    players: { gk: G(2, 22.5), c1: A(11, 32, "CB"), c2: A(11, 13, "CB"), rb: A(22, 42, "RB"), lb: A(22, 3, "LB"), six: A(24, 22.5, "6"),
+               r1: B(18, 22.5), r2: B(28, 33), r3: B(28, 12), r4: B(32, 23) }, ball: "gk",
+    steps: [
+      { t: 1, m: { r1: [15, 27] }, p: "c1", cap: "Blue builds from the GK; red press." },
+      { t: .9, m: { r1: [13, 30], six: [21, 26] }, p: "six", cap: "Create the extra player: 3v2 in the first line." },
+      { t: .9, m: { r2: [26, 38] }, p: "rb", cap: "Find the free full-back." },
+      { t: 1.3, m: { rb: [44, 38], r2: [30, 40] }, cap: "Break the line: dribble into the target zone = 1 point…" },
+      { t: .6, p: [55, 35], cap: "…or score in a mini-goal. If red win it, they attack the big goal (2 points)." },
+    ] };
+
+  D["w6_game"] = { title: "8v8 build-out rule", w: 60, h: 45, zones: [["v", 15]], goals: [[0, 22.5, "L"], [60, 22.5, "R"]],
+    texts: [[15, 2.6, "RETREAT LINE"]],
+    players: { gk: G(2, 22.5), c1: A(10, 31, "CB"), c2: A(10, 14, "CB"), b1: A(20, 40), b2: A(20, 5), b3: A(24, 22), b4: A(35, 32), b5: A(40, 13),
+               rg: G(58, 22.5), r1: B(17, 23), r2: B(18, 33), r3: B(18, 12), r4: B(27, 15), r5: B(30, 30), r6: B(40, 23), r7: B(48, 23) }, ball: "gk",
+    steps: [
+      { t: .9, cap: "GK restart: opponents wait behind the retreat line." },
+      { t: .9, p: "c1", cap: "The restart must be played short." },
+      { t: .8, m: { r1: [13, 28], r2: [15, 35] }, cap: "After the first pass the press can start." },
+      { t: .8, m: { b1: [22, 41] }, p: "b1", cap: "Play around the press…" },
+      { t: 1, m: { b4: [36, 33] }, p: "b4", cap: "…and through it. Then normal play." },
+    ] };
+
+  // ---------------- Week 7: 7v7 scrimmage prep ----------------
+  D["w7build"] = { title: "7v7 build-out (1-2-3-1)", w: 55, h: 36, zones: [["v", 27.5]], goals: [[0, 18, "L"], [55, 18, "R"]],
+    players: { gk: G(2, 18), c1: A(12, 12, "CB"), c2: A(12, 24, "CB"), lm: A(24, 4, "LM"), cm: A(20, 18, "CM"), rm: A(24, 32, "RM"), st: A(40, 18, "ST"),
+               r1: B(18, 15), r2: B(31, 8), r3: B(32, 18), r4: B(31, 26), r5: B(42, 12), r6: B(42, 24), rg: G(53, 18) }, ball: "gk",
+    steps: [
+      { t: 1, m: { c1: [10, 6], c2: [10, 30] }, cap: "CBs split wide: the GK becomes the third defender." },
+      { t: 1, m: { r1: [15, 22] }, p: "c2", cap: "GK plays short to the free CB." },
+      { t: 1, m: { r4: [28, 29] }, p: "rm", cap: "CB to the wide midfielder." },
+      { t: 1, m: { st: [38, 19.5], r6: [41, 22] }, p: "st", cap: "Wide midfielder into the striker's feet." },
+      { t: .8, m: { cm: [31, 14] }, p: "cm", cap: "CM arrives to support; striker lays it off." },
+      { t: 1.1, m: { lm: [42, 5] }, p: "lm", cap: "Then attack the space on the far side." },
+    ] };
+  D["w7press"] = { title: "7v7 press on the trigger", w: 55, h: 36, zones: [["v", 27.5]], goals: [[0, 18, "L"], [55, 18, "R"]],
+    players: { gk: G(2, 18), c1: A(14, 12, "CB"), c2: A(14, 24, "CB"), lm: A(26, 6, "LM"), cm: A(24, 18, "CM"), rm: A(26, 30, "RM"), st: A(36, 18, "ST"),
+               rc1: B(46, 10), rc2: B(46, 26), rm1: B(38, 6), rm2: B(34, 26), rm3: B(30, 16), rg: G(53, 18) }, ball: "rc1",
+    steps: [
+      { t: .9, p: "rg", cap: "Red plays back to the goalkeeper: that's the TRIGGER." },
+      { t: 1.1, m: { st: [47, 21], lm: [35.5, 7.5], rm: [32, 27], cm: [29, 17], c1: [20, 13], c2: [20, 23] }, cap: "Press together: ST curves to cut the switch, mids lock their man, CBs step up." },
+      { t: 1.5, m: { lm: [36, 7] }, p: "lm", loft: true, cap: "GK forced long: we win the second ball and attack." },
+      { t: .9, m: { lm: [44, 9] }, cap: "Attack quickly while they are disorganised." },
+    ] };
+
   window.DRILLS = D;
   window.mountDrill = function (host, key) {
     const spec = D[key]; if (!spec) return null;
